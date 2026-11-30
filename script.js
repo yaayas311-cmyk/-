@@ -1,58 +1,56 @@
-// ==========================================
-// MEDLAB ACADEMY - LOGIN SYSTEM
-// ==========================================
+
+/* =========================================
+   MEDLAB ACADEMY - LOGIN JAVASCRIPT
+========================================= */
 
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
-const form = document.getElementById("loginForm");
 
+const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
+
 const studentNameInput = document.getElementById("studentName");
 const rememberMe = document.getElementById("rememberMe");
 
+const forgotPassword = document.getElementById("forgotPassword");
+const createAccount = document.getElementById("createAccount");
 
-// ==========================================
-// SHOW / HIDE PASSWORD
-// ==========================================
-
-togglePassword.addEventListener("click", () => {
-
-    const showPassword = passwordInput.type === "password";
-
-    passwordInput.type = showPassword ? "text" : "password";
-
-    togglePassword.textContent = showPassword ? "◎" : "👁";
-
-    togglePassword.setAttribute(
-        "aria-label",
-        showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"
-    );
-
-});
-
-
-// ==========================================
-// MESSAGE SYSTEM
-// ==========================================
+/* =========================================
+   MESSAGE FUNCTION
+========================================= */
 
 function showMessage(text, type = "info") {
 
     message.textContent = text;
 
-    message.className = "message";
-
-    message.classList.add(type);
-
-    message.style.display = "block";
+    message.className = "message " + type;
 
 }
 
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
 
-// ==========================================
-// REMEMBER STUDENT NAME
-// ==========================================
+togglePassword.addEventListener("click", function () {
 
-window.addEventListener("DOMContentLoaded", () => {
+    const isPassword = passwordInput.type === "password";
+
+    passwordInput.type = isPassword ? "text" : "password";
+
+    togglePassword.textContent = isPassword ? "🙈" : "👁";
+
+    togglePassword.setAttribute(
+        "aria-label",
+        isPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"
+    );
+
+});
+
+/* =========================================
+   REMEMBER STUDENT NAME
+========================================= */
+
+window.addEventListener("DOMContentLoaded", function () {
 
     const savedName = localStorage.getItem("medlab_student_name");
 
@@ -60,18 +58,15 @@ window.addEventListener("DOMContentLoaded", () => {
 
         studentNameInput.value = savedName;
 
-        rememberMe.checked = true;
-
     }
 
 });
 
+/* =========================================
+   LOGIN FORM
+========================================= */
 
-// ==========================================
-// LOGIN FORM
-// ==========================================
-
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
@@ -90,9 +85,6 @@ form.addEventListener("submit", (event) => {
 
     }
 
-
-    // REMEMBER STUDENT
-
     if (rememberMe.checked) {
 
         localStorage.setItem(
@@ -108,59 +100,42 @@ form.addEventListener("submit", (event) => {
 
     }
 
+    /*
+       DEMO LOGIN ONLY
 
-    // DEMO LOGIN
+       This is a demonstration interface.
+       Real authentication requires a backend/database.
+    */
 
     showMessage(
-        `أهلاً ${name} 👋 تم إدخال بيانات الدخول بنجاح. نظام تسجيل الدخول الحقيقي سيتم ربطه لاحقاً.`,
+        "أهلاً " + name + "، تم إدخال بيانات الدخول بنجاح. سيتم تفعيل نظام الدخول الحقيقي لاحقاً.",
         "success"
     );
 
-
-    // Future:
-    // Redirect to dashboard after real authentication
-
 });
 
+/* =========================================
+   FORGOT PASSWORD
+========================================= */
 
-// ==========================================
-// FORGOT PASSWORD
-// ==========================================
-
-document.getElementById("forgotPassword").addEventListener("click", () => {
+forgotPassword.addEventListener("click", function () {
 
     showMessage(
-        "🔑 استعادة رمز الدخول ستكون متاحة بعد ربط نظام الحسابات.",
+        "استعادة رمز الدخول ستكون متاحة بعد ربط نظام الحسابات.",
         "info"
     );
 
 });
 
+/* =========================================
+   CREATE ACCOUNT
+========================================= */
 
-// ==========================================
-// CREATE ACCOUNT
-// ==========================================
-
-document.getElementById("createAccount").addEventListener("click", () => {
+createAccount.addEventListener("click", function () {
 
     showMessage(
-        "📝 إنشاء الحساب سيتم تفعيله في المرحلة التالية.",
+        "إنشاء الحساب سيتم تفعيله في المرحلة التالية من تطوير المنصة.",
         "info"
     );
-
-});
-
-
-// ==========================================
-// ENTER KEY SUPPORT
-// ==========================================
-
-passwordInput.addEventListener("keydown", (event) => {
-
-    if (event.key === "Enter") {
-
-        form.requestSubmit();
-
-    }
 
 });
