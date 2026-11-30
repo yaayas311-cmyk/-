@@ -98,3 +98,11 @@ body {
   .feature span { font-size:22px; }
   .feature small { font-size:10px; }
 }
+/* Login Background Image */
+.login-page {
+    background-image: url("assets/images/login-background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
