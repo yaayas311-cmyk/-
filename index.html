@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDLAB ACADEMY | تسجيل الدخول</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-card">
+      <div class="brand">
+        <div class="brand-icon">⚗</div>
+        <h1>MEDLAB <span>ACADEMY</span></h1>
+        <h2>الأكاديمية الطبية المختبرية</h2>
+        <div class="pulse-line"><span></span></div>
+        <p class="subtitle">Medical Laboratory Learning Platform</p>
+      </div>
+
+      <div class="login-heading">
+        <h3>تسجيل الدخول <span>👤</span></h3>
+        <p>ادخل بيانات حسابك للوصول إلى المنصة</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <label class="field">
+          <span class="field-icon">👤</span>
+          <input id="studentName" type="text" placeholder="اسم الطالب" autocomplete="username" required>
+        </label>
+
+        <label class="field password-field">
+          <span class="field-icon">🔒</span>
+          <input id="password" type="password" placeholder="رمز الدخول (كلمة المرور)" autocomplete="current-password" required>
+          <button type="button" id="togglePassword" class="eye-btn" aria-label="إظهار كلمة المرور">◉</button>
+        </label>
+
+        <div class="options">
+          <label class="remember"><input type="checkbox" id="rememberMe" checked> تذكرني</label>
+          <button type="button" id="forgotPassword" class="text-btn">نسيت رمز الدخول؟</button>
+        </div>
+
+        <button type="submit" class="primary-btn">دخول إلى المنصة <span>⇥</span></button>
+      </form>
+
+      <div class="separator"><span>لا تمتلك حساباً؟</span></div>
+      <button type="button" id="createAccount" class="secondary-btn">إنشاء حساب جديد <span>＋</span></button>
+
+      <div class="feature-strip">
+        <div class="feature"><span>🏅</span><small>شهادات<br>معتمدة</small></div>
+        <div class="feature"><span>🖥</span><small>مختبر<br>افتراضي</small></div>
+        <div class="feature"><span>📚</span><small>محتوى علمي<br>متكامل</small></div>
+        <div class="feature"><span>🧊</span><small>مجسمات<br>ثلاثية الأبعاد</small></div>
+        <div class="feature"><span>▶</span><small>دروس<br>تفاعلية</small></div>
+      </div>
+      <div id="message" class="message" role="status"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
