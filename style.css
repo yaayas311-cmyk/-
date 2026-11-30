@@ -1,7 +1,9 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 
 /* =========================================
-   MEDLAB ACADEMY - LOGIN DESIGN
+   MEDLAB ACADEMY
+   LOGIN PAGE
 ========================================= */
 
 :root {
@@ -17,20 +19,21 @@
     box-sizing: border-box;
 }
 
-html,
-body {
-    margin: 0;
+html {
     min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
+    margin: 0;
+    min-height: 100vh;
     font-family: "Cairo", "Tahoma", sans-serif;
     color: var(--white);
     background: var(--navy);
 }
 
 /* =========================================
-   LOGIN PAGE BACKGROUND
+   PAGE BACKGROUND
 ========================================= */
 
 .login-page {
@@ -44,25 +47,23 @@ body {
     display: grid;
     place-items: center;
 
-    padding: 30px 16px;
+    padding: 35px 16px;
 
-    /* BACKGROUND IMAGE */
+    /* IMPORTANT: CORRECT IMAGE PATH */
     background-image:
         linear-gradient(
-            90deg,
-            rgba(2, 12, 28, 0.20),
-            rgba(3, 17, 39, 0.35),
-            rgba(2, 12, 28, 0.20)
+            135deg,
+            rgba(2, 12, 28, 0.35),
+            rgba(3, 17, 39, 0.45),
+            rgba(2, 12, 28, 0.35)
         ),
-        url("assets/images/login-background.jpg");
+        url("MEDLAB-ACADEMY/assets/images/login-background.jpg");
 
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
 
-    background-attachment: fixed;
-
-    overflow: hidden;
+    background-attachment: scroll;
 }
 
 /* =========================================
@@ -76,9 +77,9 @@ body {
     background:
         linear-gradient(
             135deg,
-            rgba(2, 12, 28, 0.20),
-            rgba(3, 17, 39, 0.15),
-            rgba(2, 12, 28, 0.30)
+            rgba(2, 12, 28, 0.15),
+            rgba(3, 17, 39, 0.10),
+            rgba(2, 12, 28, 0.25)
         );
 
     pointer-events: none;
@@ -92,14 +93,14 @@ body {
     position: relative;
     z-index: 2;
 
-    width: min(680px, 100%);
+    width: min(650px, 100%);
 
-    padding: clamp(22px, 4vw, 42px);
+    padding: clamp(22px, 4vw, 40px);
 
     background:
         linear-gradient(
             145deg,
-            rgba(8, 40, 74, 0.92),
+            rgba(8, 40, 74, 0.88),
             rgba(3, 19, 43, 0.94)
         );
 
@@ -111,7 +112,8 @@ body {
         0 0 36px rgba(0, 190, 240, 0.18),
         inset 0 0 25px rgba(0, 140, 220, 0.08);
 
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 /* =========================================
@@ -124,18 +126,16 @@ body {
 }
 
 .brand-icon {
-    font-size: 68px;
+    font-size: 65px;
     line-height: 1;
 
     color: var(--cyan);
 
-    text-shadow:
-        0 0 20px #00d5f4,
-        0 0 40px rgba(0, 213, 244, 0.4);
+    filter: drop-shadow(0 0 15px rgba(0, 213, 244, 0.65));
 }
 
 .brand h1 {
-    font-family: Arial, sans-serif;
+    font-family: "Inter", Arial, sans-serif;
 
     font-weight: 800;
 
@@ -188,8 +188,7 @@ body {
 
     margin: auto;
 
-    box-shadow:
-        0 0 12px var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
 }
 
 /* =========================================
@@ -199,9 +198,9 @@ body {
 .subtitle {
     color: #d2e7f5;
 
-    font-family: Arial, sans-serif;
+    font-family: "Inter", Arial, sans-serif;
 
-    font-size: 17px;
+    font-size: 16px;
 
     direction: ltr;
 }
@@ -227,16 +226,15 @@ body {
 
     margin: 0;
 
-    font-size: 17px;
+    font-size: 16px;
 }
 
 /* =========================================
-   FORM
+   LOGIN FORM
 ========================================= */
 
 .login-form {
     display: grid;
-
     gap: 16px;
 }
 
@@ -246,12 +244,10 @@ body {
 
 .field {
     display: flex;
-
     align-items: center;
-
     gap: 12px;
 
-    min-height: 68px;
+    min-height: 66px;
 
     padding: 0 18px;
 
@@ -261,19 +257,22 @@ body {
 
     background: rgba(2, 22, 48, 0.58);
 
-    transition: 0.25s;
+    transition: all 0.25s ease;
+}
+
+.field:hover {
+    border-color: rgba(0, 213, 244, 0.8);
 }
 
 .field:focus-within {
     border-color: var(--cyan);
 
     box-shadow:
-        0 0 15px rgba(0, 213, 244, 0.15);
+        0 0 15px rgba(0, 213, 244, 0.18);
 }
 
 .field-icon {
     font-size: 22px;
-
     flex-shrink: 0;
 }
 
@@ -289,8 +288,7 @@ body {
     color: white;
 
     font-family: inherit;
-
-    font-size: 18px;
+    font-size: 17px;
 
     text-align: right;
 }
@@ -315,6 +313,12 @@ body {
     cursor: pointer;
 
     flex-shrink: 0;
+
+    padding: 5px;
+}
+
+.eye-btn:hover {
+    color: var(--cyan);
 }
 
 /* =========================================
@@ -323,9 +327,7 @@ body {
 
 .options {
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
 
     gap: 12px;
@@ -333,12 +335,11 @@ body {
 
 .remember {
     display: flex;
-
     align-items: center;
 
     gap: 7px;
 
-    font-size: 16px;
+    font-size: 15px;
 
     cursor: pointer;
 }
@@ -357,20 +358,25 @@ body {
 
     border: 0;
 
-    font: inherit;
+    font-family: inherit;
+    font-size: 14px;
 
     cursor: pointer;
 }
 
+.text-btn:hover {
+    text-decoration: underline;
+}
+
 /* =========================================
-   PRIMARY BUTTON
+   BUTTONS
 ========================================= */
 
 .primary-btn,
 .secondary-btn {
     width: 100%;
 
-    min-height: 64px;
+    min-height: 62px;
 
     border-radius: 18px;
 
@@ -378,7 +384,7 @@ body {
 
     font-weight: 700;
 
-    font-size: 20px;
+    font-size: 19px;
 
     cursor: pointer;
 
@@ -391,8 +397,12 @@ body {
 .primary-btn:hover,
 .secondary-btn:hover {
     transform: translateY(-2px);
-
     filter: brightness(1.08);
+}
+
+.primary-btn:active,
+.secondary-btn:active {
+    transform: translateY(0);
 }
 
 .primary-btn {
@@ -413,7 +423,6 @@ body {
 
 .primary-btn span {
     font-size: 24px;
-
     margin-right: 8px;
 }
 
@@ -423,7 +432,6 @@ body {
 
 .separator {
     display: flex;
-
     align-items: center;
 
     gap: 14px;
@@ -445,7 +453,7 @@ body {
 }
 
 /* =========================================
-   SECONDARY BUTTON
+   CREATE ACCOUNT BUTTON
 ========================================= */
 
 .secondary-btn {
@@ -462,12 +470,11 @@ body {
 
 .secondary-btn span {
     font-size: 25px;
-
     margin-right: 8px;
 }
 
 /* =========================================
-   FEATURE STRIP
+   FEATURES
 ========================================= */
 
 .feature-strip {
@@ -517,11 +524,9 @@ body {
 .message {
     display: none;
 
-    min-height: 24px;
-
     text-align: center;
 
-    margin-top: 12px;
+    margin-top: 14px;
 
     padding: 12px;
 
@@ -568,15 +573,12 @@ body {
 
     .login-page {
         padding: 20px 12px;
-
-        background-attachment: scroll;
-
         background-position: center center;
+        background-attachment: scroll;
     }
 
     .login-card {
         padding: 25px 18px;
-
         border-radius: 25px;
     }
 
@@ -590,12 +592,14 @@ body {
 
     .login-page {
         padding: 14px 10px;
+        min-height: 100vh;
+        min-height: 100dvh;
     }
 
     .login-card {
         padding: 20px 16px;
-
         border-radius: 22px;
+        width: 100%;
     }
 
     .brand-icon {
@@ -620,7 +624,6 @@ body {
 
     .field {
         min-height: 58px;
-
         padding: 0 12px;
     }
 
@@ -630,13 +633,11 @@ body {
 
     .primary-btn {
         min-height: 58px;
-
         font-size: 18px;
     }
 
     .feature-strip {
         gap: 3px;
-
         padding: 12px 5px;
     }
 
